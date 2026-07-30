@@ -2768,7 +2768,7 @@ public class PannelloMisuraMaster extends JPanel
 
 							}
 
-							String esito =valutaEsitoDecentramento(comboBox.getSelectedIndex());
+							String esito =valutaEsitoDecentramento(comboBox.getSelectedIndex(),textField_punti_appoggio.getText());
 
 							if (esito.equals("POSITIVO"))
 							{
@@ -2826,11 +2826,35 @@ public class PannelloMisuraMaster extends JPanel
 
 
 
-			private String valutaEsitoDecentramento(int speciale) {
+			private String valutaEsitoDecentramento(int speciale, String puntiAncoraggio) {
 
+				int puntiAppoggio=0;
+			
+				if(puntiAncoraggio.length()==0) 
+				{
+					JOptionPane.showMessageDialog(null,"Inserire correttamente i punti di appoggio","Attenzione",JOptionPane.WARNING_MESSAGE,new ImageIcon(PannelloTOP.class.getResource("/image/attention.png")));
+					return "";
+				}else 
+				{
+					puntiAppoggio=Integer.parseInt(puntiAncoraggio);
+				}
+				
 				if(speciale==0) 
 				{
-					Integer[] indici= new Integer[]{0,1,3,5,7,9};
+					Integer[] indici=null;
+					
+					if(puntiAppoggio==3) 
+					{
+						indici= new Integer[]{0,1,3,5};
+					}
+					if(puntiAppoggio==4) 
+					{
+						indici= new Integer[]{0,1,3,5,7};
+					}
+					if(puntiAppoggio==5) 
+					{
+						indici= new Integer[]{0,1,3,5,7,9};
+					}
 
 					for (int i = 0; i <indici.length; i++) 
 					{
@@ -2842,9 +2866,24 @@ public class PannelloMisuraMaster extends JPanel
 					}
 				}else 
 				{
-					for (int i = 0; i <modelDec.getRowCount(); i++) 
+				Integer[] indici=null;
+					
+					if(puntiAppoggio==3) 
 					{
-						Object mpe= modelDec.getValueAt(i,6);
+						indici= new Integer[]{0,1,2,3,4,5};
+					}
+					if(puntiAppoggio==4) 
+					{
+						indici= new Integer[]{0,1,2,3,4,5,6,7};
+					}
+					if(puntiAppoggio==5) 
+					{
+						indici= new Integer[]{0,1,2,3,4,5,6,7,8,9};
+					}
+					
+					for (int i = 0; i <indici.length; i++) 
+					{
+						Object mpe= modelDec.getValueAt(indici[i],6);
 						if(mpe==null || mpe.toString().length()==0) 
 						{
 							return "INCOMPLETO";

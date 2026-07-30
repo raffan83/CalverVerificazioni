@@ -1,5 +1,7 @@
 package it.calverDesktopVER.exe;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.net.URL;
 
@@ -53,6 +55,7 @@ public class ExecuteVerificazione {
 	            		            	{
 	            		            	JFrame f=new FirstAccess();
 	            		            	
+	            		            	applyExitConfirm(f);
 	            		            	
 	            		            	
 	            		            	
@@ -60,7 +63,7 @@ public class ExecuteVerificazione {
 	            		            	f.setIconImage(img.getImage());
 	            		      	        
 	            		            	
-	            		            	f.setDefaultCloseOperation(1);
+	            		           // 	f.setDefaultCloseOperation(1);
 	            		      	        f.setVisible(true);
 	            		      	        
 	            		      	        }
@@ -89,7 +92,8 @@ public class ExecuteVerificazione {
 
 						g1.setIconImage(img.getImage());
 
-						g1.setDefaultCloseOperation(3);
+						applyExitConfirm(g1);
+						
 						g1.setVisible(true);
 
 						InitSplash.setMessage("Avvio Applicazione...", 100);
@@ -127,6 +131,8 @@ public class ExecuteVerificazione {
 
 			});
 
+			
+			
 
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -135,6 +141,29 @@ public class ExecuteVerificazione {
 	}
 
 
+	private static void applyExitConfirm(final JFrame frame) {
+	    frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+	    frame.addWindowListener(new WindowAdapter() {
+	        @Override
+	        public void windowClosing(WindowEvent e) {
+
+	            int scelta = JOptionPane.showConfirmDialog(
+	                    frame,
+	                    "Vuoi chiudere l'applicazione?",
+	                    "Conferma uscita",
+	                    JOptionPane.YES_NO_OPTION,
+	                    JOptionPane.QUESTION_MESSAGE
+	            );
+
+	            if (scelta == JOptionPane.YES_OPTION) {
+	                frame.dispose();
+	                System.exit(0); // chiude tutta l'app (utile se ci sono thread attivi)
+	            }
+	            // NO -> non fa nulla
+	        }
+	    });
+	}
 }
 
 
