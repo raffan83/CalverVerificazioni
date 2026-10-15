@@ -1392,7 +1392,7 @@ public class PannelloMisuraMaster extends JPanel
 					if(carico!=null) 
 					{
 						
-						BigDecimal risol_bil =getE(comboBox_campo.getSelectedIndex(),strumento.getId_tipo_strumento(),new BigDecimal(carico.toString()));
+						BigDecimal risol_bil =getE(comboBox_campo.getSelectedIndex(),strumento.getId_tipo_strumento(),new BigDecimal(indicazione.toString()));
 						
 						if(Double.parseDouble(carico.toString())>risol_bil.doubleValue()) 
 						{
