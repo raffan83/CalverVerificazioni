@@ -5900,8 +5900,19 @@ public class PannelloMisuraMaster extends JPanel
 
 		ArrayList<String> listaDomande=GestioneMisuraBO.getListaDomandeControlloPreliminare(tipoDomande);
 
-		int[] y= {10,60,130,180,230,280,460,600,650,700};
-		int[] sY= {50,60,40,40,40,180,140,40,40,40};
+		int[] y;
+		int[]sY;
+		
+		if(tipoDomande==0) 
+		{
+			y= new int[] {10,70,110,150,190,390,530,570,610,650};
+			sY= new int[]{60,40,40,40,200,140,40,40,40,40};
+		}
+		else {
+			y=  new int[]{10,60,130,180,240,300,480,620,670,720};
+			sY= new int[]{50,60,40,40,60,180,140,40,40,40};
+		}
+		
 		pannelloDomande.setPreferredSize(new Dimension(1200,770));
 
 		Font f = new Font("Arial",Font.ITALIC, 14);

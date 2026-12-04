@@ -66,46 +66,82 @@ public class GestioneMisuraBO
 		
 		if(i==0)
 		{
-			toReturn.add("<html> A) Verificare se lo strumento di misura sottoposto a verificazione è munito dell’ulteriore documentazione indicata nel Decreto di ammissione <br>"
-					+ "a verifica (per gli strumenti muniti di bolli di verificazione prima nazionale) es. manuale istruzione, manuale di uso e manutenzione, data sheet, eventuali<br> "
-					+ "specifiche dei componenti software, ecc.<html>");
-			toReturn.add("<html>B) Verificare l’esistenza e la corrispondenza sullo strumento di misura delle iscrizioni regolamentari previste nel corrispondente decreto di ammissione <br>"
-					+ "a verifica (per gli strumenti muniti di bolli di verificazione prima nazionale)</html>");
-			toReturn.add("<html>C) Accertare la presenza, integrità, leggibilità e rispondenza ai documenti di omologazione e piani di legalizzazione dello strumento di misura, delle seguenti<br> "
-					+ "tipologie di impronte di verificazione prima nazionale, oppure di verificazione prima CEE, oppure di verificazione prima CE, oppure di verifica CE.<html>");
-			toReturn.add("<html>D) Verificare l’esistenza sullo strumento di misura dei sigilli o di altri elementi di protezione in rispondenza a decreto di ammissione a verifica <br>"
-					+ "(per gli strumenti muniti di bolli di verificazione prima nazionale)</html>");
+			toReturn.add("<html> A) Verificare se lo strumento di misura sottoposto a verificazione è munito dell’ulteriore <br>"
+					+ "documentazione indicata nel Decreto di ammissione a verifica es. manuale istruzione, manuale di uso<br> "
+					+ "e manutenzione, data sheet, ecc...<html>");
+			toReturn.add("<html>B) Verificare l'esistenza e la corrispondenza sullo strumento di misura delle iscrizioni regolamentari <br>"
+					+ "previste nel corrispondente decreto di ammissione a verifica</html>");
+			toReturn.add("<html>C) Accertare la presenza, integrità, leggibilità e rispondenza ai documenti di omologazione e piani di<br> "
+					+ "legalizzazione dello strumento di misura, delle impronte di verificazione prima nazionale<html>");
+			toReturn.add("<html>D) Verificare l’esistenza sullo strumento di misura dei sigilli o di altri elementi di protezione in <br>"
+					+ "rispondenza a decreto di ammissione a verifica</html>");
+			toReturn.add("<html>E) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione) <br>"
+					+ "antecedentemente alla prima verificazione periodica. <br> "
+					+ "Se applicabile, procedere con i seguenti punti 1, 2 e 3. <br>"
+					+ "In caso di non applicabilità, procedere al successivo punto F. <br>"
+					+ "1. Verificare presenza della dichiarazione (o sua copia) rilasciata al titolare dello strumento dal <br>"
+					+ "riparatore, contenente la descrizione dell’intervento effettuato e dei sigilli provvisori applicati e di cui è <br>"
+					+ "stata informata la CCIAA competente per territorio;<br>" 
+					+ "2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la <br>"
+					+ "descrizione della riparazione effettuata annotata sulla dichiarazione di cui al precedente punto E.1. <br>"
+					+ "3. Annotare sul libretto metrologico la dichiarazione di riparazione (o sua copia) rilasciata al titolare <br>"
+					+ "dello strumento dal riparatore indicata al precedente punto E.1.</html>");
+			
+			toReturn.add("<html>F) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione anche di <br>"
+					+ "tipo elettronico) successivamente alla prima verificazione periodica: <br>"+
+					"Se applicabile, procedere con i seguenti punti 1 e 2. <br>"+ 
+					"1. Verificare la presenza dell’annotazione della riparazione effettuata dal riparatore all’interno del <br>"
+					+ "libretto metrologico dello strumento di misura;<br>"+
+					"2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la <br>"
+					+ "descrizione della riparazione effettuata annotata sul libretto metrologico di cui al precedente punto F.1.</html>");
+			
+			toReturn.add("<html>G) Verificare le condizioni esterne dello strumento, dei dispositivi di comando, regolazione (es. piedini <br>" + 
+					"di livello e bolla) e di visualizzazione (es. display, scale graduate) </html>");
+			
+			toReturn.add("<html>H) Controllare la presenza e lo stato di aggiornamento del libretto metrologico dello strumento sottoposto a verificazione<html>");
+			
+	
 		}else 
 		{
 			toReturn.add("<html>A) Verificare se lo strumento di misura sottoposto a verificazione è munito dell’ulteriore documentazione indicata nell’Attestazione/Certificazione <br>"
 					+ "di esame CE/UE del tipo o di progetto (per gli strumenti conformi alla normativa europea) es. manuale istruzione, manuale di uso e manutenzione, data <br>"
 					+ "sheet, eventuali specifiche dei componenti software, ecc.</html>");
 			toReturn.add("<html>B)Verificare l’esistenza e la corrispondenza sullo strumento di misura delle iscrizioni regolamentari previste nel corrispondente <br>"
-					+ "Attestazione/Certificazione di esame CE/UE del tipo o di progetto (per gli strumenti conformi alla normativa europea)<html>");
-			toReturn.add("<html>C)Accertare la presenza, integrità, leggibilità e rispondenza ai documenti di omologazione e piani di legalizzazione dello strumento di misura, delle <br>"
-					+ "seguenti tipologie di impronte di verificazione prima nazionale, oppure di verificazione prima CEE, oppure di verificazione prima CE, oppure di verifica CE.</html>");
-			toReturn.add("<html>D)Verificare l’esistenza sullo strumento di misura dei sigilli o di altri elementi di protezione in rispondenza all Attestazione/Certificazione di esame CE/UE<br> "
-					+ "del tipo o di progetto (per gli strumenti conformi alla normativa europea)<html>");
+					+ "Attestazione/Certificazione di esame CE/UE del tipo o di progetto.<html>");
+			toReturn.add("<html>C) Accertare la presenza, integrità, leggibilità e rispondenza ai documenti di omologazione e piani di legalizzazione <br>"
+					+ "dello strumento di misura, delle impronte di verificazione prima CE, oppure di verifica CE</html>");
+			toReturn.add("<html>D)Verificare l'esistenza sullo strumento di misura dei sigilli o di altri elementi di protezione in <br> "
+					+ "rispondenza a Attestazione/Certificazione di esame CE/UE del tipo o di progetto<html>");
+			toReturn.add("<html>E) In caso di presenza di sigillo elettronico con contatore di eventi, accertare la corrispondenza tra <br>"
+					+ " l'indicazione di detto contatore e il numero riscontrato, secondo i casi, in occasione dell'ultima<br>"
+					+ " verificazione periodica, della verificazione prima o CE oppure dell’ultima rilegalizzazione</html>");
+			
+			toReturn.add("<html>F) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione anche di tipo elettronico) antecedentemente alla prima <br>"
+					+ "verificazione periodica.<br>"+
+					"Se applicabile, procedere con i seguenti punti 1, 2 e 3.<br>"+ 
+					"In caso di non applicabilità, procedere al successivo punto G <br>"+
+					"1. Verificare presenza della dichiarazione (o sua copia) rilasciata al titolare dello strumento dal riparatore, contenente la descrizione dell’intervento<br>"
+					+ " &nbsp; &nbsp;effettuato e dei sigilli provvisori applicati e di cui è stata informata la CCIAA competente per territorio <br>"+
+					"2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la descrizione della riparazione effettuata annotata sulla <br>"
+					+ " &nbsp; &nbsp;dichiarazione di cui al precedente punto F.1.<br>"+
+					"3. Annotare sul libretto metrologico la dichiarazione di riparazione (o sua copia) rilasciata al titolare dello strumento dal riparatore indicata al precedente"
+					+ "<br>&nbsp; &nbsp; punto F.1.</html>");
+		
+			
+			toReturn.add("<html>G) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione anche di tipo elettronico) successivamente alla prima verificazione periodica:<br>" + 
+					"Se applicabile, procedere con i seguenti punti 1 e 2.<br>" + 
+					"1. Verificare la presenza dell’annotazione della riparazione effettuata dal riparatore all’interno del libretto metrologico dello strumento di misura. <br>" + 
+					"2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la descrizione della riparazione effettuata annotata sul libretto<br>"
+					+ "&nbsp; &nbsp; metrologico di cui al precedente punto G.1.<br>");
+			
+
+			
+			toReturn.add("<html>H) Verificare le condizioni esterne dello strumento, dei dispositivi di comando, regolazione (es. piedini di livello e bolla) e di visualizzazione <br>"
+					+ "(es. display, scale graduate)<html>");
+			
 		}
-		toReturn.add("<html>E) In caso di presenza di sigillo elettronico con contatore di eventi, accertare la corrispondenza tra l’indicazione di detto contatore e il numero <br>"
-				+ " riscontrato ,secondo i casi, in occasione dell’ultima verificazione periodica, della verificazione prima o CE oppure dell’ultima rilegalizzazione</html>");
-		toReturn.add("<html>F) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione anche di tipo elettronico) antecedentemente alla prima <br>"
-				+ "verificazione periodica.<br>"+
-				"Se applicabile, procedere con i seguenti punti 1, 2 e 3.<br>"+ 
-				"In caso di non applicabilità, procedere al successivo punto H<br>"+
-				"1. Verificare presenza della dichiarazione (o sua copia) rilasciata al titolare dello strumento dal riparatore, contenente la descrizione dell’intervento<br>"
-				+ " &nbsp; &nbsp;effettuato e dei sigilli provvisori applicati e di cui è stata informata la CCIAA competente per territorio <br>"+
-				"2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la descrizione della riparazione effettuata annotata sulla <br>"
-				+ " &nbsp; &nbsp;dichiarazione di cui al precedente punto G.1.<br>"+
-				"3. Annotare sul libretto metrologico la dichiarazione di riparazione (o sua copia) rilasciata al titolare dello strumento dal riparatore indicata al precedente"
-				+ "<br>&nbsp; &nbsp; punto G.1.</html>");
-		toReturn.add("<html>G) Strumento di misura sottoposto a riparazione (ove siano stati rimossi i sigilli di protezione anche di tipo elettronico) successivamente alla prima verificazione periodica:<br>" + 
-				"Se applicabile, procedere con i seguenti punti 1 e 2.<br>" + 
-				"1. Verificare la presenza dell’annotazione della riparazione effettuata dal riparatore all’interno del libretto metrologico dello strumento di misura. <br>" + 
-				"2. Verificare la corrispondenza tra i sigilli provvisori applicati sullo strumento dal riparatore e la descrizione della riparazione effettuata annotata sul libretto<br>"
-				+ "&nbsp; &nbsp; metrologico di cui al precedente punto H.1.<br>");
-		toReturn.add("<html>H) Verificare le condizioni esterne dello strumento, dei dispositivi di comando, regolazione (es. piedini di livello e bolla) e di visualizzazione <br>"
-				+ "(es. display, scale graduate)<html>");
+
+		
 		toReturn.add("<html>I) Rilascio libretto metrologico (art.4 c.12 DM 93/17)<html>");
 		toReturn.add("<html>L) Compilazione libretto metrologico esistente<html>");
 		return toReturn;
